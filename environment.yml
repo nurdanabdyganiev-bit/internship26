@@ -1,0 +1,17 @@
+name: a3-era5
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pandas
+  - numpy
+  - scikit-learn
+  - lightgbm
+  - shap
+  - xarray
+  - netcdf4
+  - matplotlib
+  - jupyterlab
+  - pip
+  - pip:
+      - cdsapi
