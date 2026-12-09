@@ -1,8 +1,9 @@
 # Literature (A3: ERA5 weather-feature ablation and explainability)
 
-Full table (Drive, restricted access): https://docs.google.com/spreadsheets/d/1oaZt8aUBm8x89hJSQi1-TUUMek_W52-d/edit?usp=drive_link&ouid=105272721903312605154&rtpof=true&sd=true
+Full table (Drive, restricted access): https://docs.google.com/spreadsheets/d/1oaZt8aUBm8x89hJSQi1-TUUMek_W52-d/edit
 
 ## Key papers
+
 1. Li, Q. et al. (2020). Characteristics of the atmospheric boundary layer and its relation with PM2.5 during haze episodes in winter in the North China Plain. Atmospheric Environment.
 2. Guttikunda, S. K. et al. (2024). Mapping PM2.5 Sources and Emission Management Options for Bishkek, Kyrgyzstan. Air, 2(4), 362-379.
 3. Isaev, E. et al. (2022). Impact of Climate Change and Air Pollution Forecasting Using Machine Learning Techniques in Bishkek. Aerosol and Air Quality Research. https://doi.org/10.4209/aaqr.210336
@@ -14,5 +15,6 @@ Full table (Drive, restricted access): https://docs.google.com/spreadsheets/d/1o
 9. Allen, R. W. et al. (2013). An assessment of air pollution and its attributable mortality in Ulaanbaatar, Mongolia. Air Quality, Atmosphere & Health, 6(1), 137-150.
 
 ## Notes
+
 - Entries are based on abstracts; numbers must be checked in the full text.
 - Zotero collection: A3-ERA5-PM25
