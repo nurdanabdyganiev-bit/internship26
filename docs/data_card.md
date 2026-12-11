@@ -28,4 +28,18 @@
 - Strong year-to-year variation in winter pollution (2024 winter low): test results depend on the winter included.
 - Episode definition (to be confirmed with mentor): winter day above the 90th percentile of winter daily PM2.5 in the training years (2019-2022); sensitivity check with a fixed 100 ug/m3 threshold.
 
-# ERA5 part: to be added after download
+## ERA5 (Copernicus Climate Data Store)
+- Dataset: ERA5 hourly time-series data on single levels (`reanalysis-era5-single-levels-timeseries`), nearest-grid-cell extraction.
+- Variables: 10 m u and v wind, 2 m temperature, 2 m dewpoint, boundary layer height (BLH), surface pressure.
+- Period: 2019-01-01 to 2024-12-31, hourly, UTC, 52,608 steps, no gaps.
+- Main cell: 43.00 N, 74.50 E (valley floor north of the city; mean surface pressure 931 hPa).
+- Check cell: 42.75 N, 74.50 E (nearest cell to the city centre, but in the foothills; mean surface pressure 842 hPa, about 1,500 m model height).
+- Why not the nearest cell: Bishkek (about 42.87 N, 74.59 E, about 800 m) lies between two grid rows. The southern row is much higher and colder; January 2023 mean BLH was 87-119 m in the 43.00 N row and 45-59 m in the 42.75 N row.
+- Derived: wind speed, relative humidity (from 2 m temperature and dewpoint), ventilation proxy (BLH x wind speed).
+- Pressure-level temperature (for an inversion proxy): requested, in queue.
+
+## Known issues (ERA5)
+- 0.25 degree grid (about 28 km) cannot resolve valley-floor inversions; BLH and temperature are smoothed.
+- Cell choice changes weather features; main results are checked with the second cell.
+- Time label of the PM2.5 hours (start or end of hour) is unverified; sensitivity check with +/-1 h shift planned.
+- Episode definition gives only about 10 episode days in the test period (Jan-Feb 2023, Dec 2023, Jan-Feb 2024); a walk-forward analysis over several winters is considered.
