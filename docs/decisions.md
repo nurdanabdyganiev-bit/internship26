@@ -1,0 +1,41 @@
+# Design decisions (A3)
+
+Decided by the intern; the mentor allowed free choice ("do as you see fit, make it work properly"). Date: 2026-12-14.
+
+## D1. Task and split
+- Hourly PM2.5, forecast horizon 24 h.
+- Main split: train up to 2022-12-31, test 2023-01-01 to 2024-06-30 (same as the track benchmark).
+- Extra analysis (walk-forward): expanding training window, one fold per winter (Dec-Feb), to get more episode days than the single test period holds (about 9).
+
+## D2. Weather mode
+- Primary: weather at the target hour ("diagnostic" mode). It answers the research question: which weather groups explain PM2.5 variation.
+- Secondary: weather known at the issue time only ("strict" mode), reported as a robustness check without future information.
+- Both are controlled by one config option (`weather_mode`).
+
+## D3. ERA5 cell
+- Main cell: 43.00 N, 74.50 E (valley floor, mean surface pressure 931 hPa).
+- Check cell: 42.75 N, 74.50 E (foothills, 842 hPa). Main conclusions must hold in both.
+
+## D4. Episode definition
+- Winter day (Dec-Feb) with daily mean PM2.5 above the 90th percentile of winter daily means in the training years; a daily mean needs at least 18 valid hours.
+- Sensitivity: 75th percentile and a fixed 100 ug/m3 threshold.
+
+## D5. Model and metrics
+- LightGBM with the default squared-error loss; sensitivity run with L1 loss.
+- Metrics: MAE (main), RMSE; Delta-MAE for ablation.
+- 5 seeds: 42-46. Paired comparison with the Diebold-Mariano test.
+
+## D6. Feature groups
+- Base: PM2.5 lags and 24 h mean, calendar (hour, weekday, month, heating season).
+- Weather groups: boundary layer height; wind (speed and components); temperature and humidity; pressure; inversion.
+- The ventilation proxy (BLH x wind) is not part of any group, because it would carry boundary layer information when the BLH group is removed; it is tested as a separate experiment.
+- Ablation: leave-one-group-out and add-one-group-in (groups are correlated, so both are reported).
+
+## D7. Inversion proxy
+- ERA5 pressure-level time series (6-hourly: 00, 06, 12, 18 UTC), main cell.
+- Features: potential temperature difference between 850 hPa and the surface, temperature difference T850 - t2m, and T925 - t2m (only when 925 hPa is at least 5 hPa above the surface pressure; true in about 52% of hours).
+- Diagnostic mode: linear interpolation to hourly values. Strict mode: last known value (no interpolation, because interpolation uses a future point).
+- Limitation: ERA5 (28 km) does not resolve shallow valley inversions; 850 hPa is about 870 m above the ground.
+
+## D8. Open data issues
+- PM2.5 time label (start or end of hour) is not verified: sensitivity run with the weather shifted by +/-1 h.
