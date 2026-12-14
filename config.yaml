@@ -1,0 +1,26 @@
+horizon_h: 24
+weather_mode: diagnostic      # diagnostic: weather at the target hour | strict: weather known at issue time
+seeds: [42, 43, 44, 45, 46]
+split:
+  train_end: "2022-12-31 23:00"
+  test_start: "2023-01-01 00:00"
+  test_end: "2024-06-30 23:00"
+episode:
+  quantile: 0.90
+  min_hours: 18
+pm25_lags: [0, 1, 2, 3, 6, 12, 24, 48, 168]
+inversion_columns: [d_theta850, d_t850, d_t925]
+groups:
+  blh: [blh]
+  wind: [ws, u10, v10]
+  temp_humidity: [t2m_c, d2m_c, rh]
+  pressure: [sp_hpa]
+  inversion: [d_theta850, d_t850, d_t925]
+lightgbm:
+  n_estimators: 600
+  learning_rate: 0.03
+  num_leaves: 31
+  min_child_samples: 40
+  subsample: 0.8
+  subsample_freq: 1
+  colsample_bytree: 0.8
