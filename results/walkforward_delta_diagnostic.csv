@@ -1,0 +1,34 @@
+set,days,group,kind,delta,ci_low,ci_high,reliable
+winter,349,ALL weather,full vs base (MAE down),6.93,3.67,10.61,yes
+winter,349,blh,leave_out (MAE up),0.1,-0.16,0.38,no
+winter,349,blh,add_in (MAE down),0.56,0.21,0.93,yes
+winter,349,wind,leave_out (MAE up),1.76,0.84,2.72,yes
+winter,349,wind,add_in (MAE down),3.52,1.86,5.57,yes
+winter,349,temp_humidity,leave_out (MAE up),1.13,-0.21,2.3,no
+winter,349,temp_humidity,add_in (MAE down),3.45,1.34,5.81,yes
+winter,349,pressure,leave_out (MAE up),-0.17,-0.68,0.28,no
+winter,349,pressure,add_in (MAE down),0.41,-1.0,2.27,no
+winter,349,inversion,leave_out (MAE up),0.54,0.29,0.8,yes
+winter,349,inversion,add_in (MAE down),2.03,1.13,3.11,yes
+episode_p90,57,ALL weather,full vs base (MAE down),25.57,16.46,38.68,yes
+episode_p90,57,blh,leave_out (MAE up),0.3,-0.5,1.13,no
+episode_p90,57,blh,add_in (MAE down),1.11,-0.73,2.71,no
+episode_p90,57,wind,leave_out (MAE up),5.64,3.12,8.95,yes
+episode_p90,57,wind,add_in (MAE down),11.18,5.81,18.8,yes
+episode_p90,57,temp_humidity,leave_out (MAE up),5.52,3.42,7.6,yes
+episode_p90,57,temp_humidity,add_in (MAE down),14.63,9.21,22.78,yes
+episode_p90,57,pressure,leave_out (MAE up),0.35,-0.99,1.62,no
+episode_p90,57,pressure,add_in (MAE down),7.73,1.23,16.25,yes
+episode_p90,57,inversion,leave_out (MAE up),0.68,-0.35,1.67,no
+episode_p90,57,inversion,add_in (MAE down),7.07,3.84,10.76,yes
+high100,67,ALL weather,full vs base (MAE down),23.5,14.23,34.27,yes
+high100,67,blh,leave_out (MAE up),0.34,-0.55,1.22,no
+high100,67,blh,add_in (MAE down),1.21,0.24,2.38,yes
+high100,67,wind,leave_out (MAE up),5.51,3.79,7.29,yes
+high100,67,wind,add_in (MAE down),10.22,5.26,16.47,yes
+high100,67,temp_humidity,leave_out (MAE up),5.01,2.7,7.12,yes
+high100,67,temp_humidity,add_in (MAE down),12.83,7.23,19.08,yes
+high100,67,pressure,leave_out (MAE up),0.04,-1.63,1.38,no
+high100,67,pressure,add_in (MAE down),6.3,0.18,13.56,yes
+high100,67,inversion,leave_out (MAE up),1.02,0.03,1.83,yes
+high100,67,inversion,add_in (MAE down),7.04,4.04,10.21,yes
