@@ -39,3 +39,10 @@ Decided by the intern; the mentor allowed free choice ("do as you see fit, make 
 
 ## D8. Open data issues
 - PM2.5 time label (start or end of hour) is not verified: sensitivity run with the weather shifted by +/-1 h.
+
+## D9. Walk-forward evaluation (added 2026-12-14)
+- Four winter folds (Dec-Feb 2020/21 to 2023/24); each model is trained only on data before 1 December of its winter, so the episode threshold (P90 of winter daily PM2.5) and the model use no future information.
+- Episode days: 57 (P90 rule) and 67 (fixed 100 ug/m3 rule), concentrated in winters 2020/21 and 2022/23.
+- Uncertainty: 7-day block bootstrap over days (2,000 resamples), seed-averaged forecasts (3 seeds in this run; 5 seeds for final tables).
+- No multiple-comparison correction; only effects that repeat across modes and episode definitions are treated as robust.
+- The temperature and humidity group also reflects heating demand (emissions), so it cannot be read as a purely meteorological effect.
