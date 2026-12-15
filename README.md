@@ -30,6 +30,7 @@ Requirements: Python 3.10, a free Copernicus CDS account (licence accepted, API 
 7. Ablation and checks: `python src/run_ablation.py diagnostic`, `python src/run_walkforward.py diagnostic 5`, `python src/run_robustness.py 3`.
 8. Table of all runs: `python src/make_results_v1.py` (`results/results_v1.csv`, columns: task, model, metric, value, seed); figures: `python src/make_figures.py`.
 Reproducibility check: `python src/compare_results.py <old.csv> <new.csv>`.
+9. Reproduction check (2026-12-15): the baseline was rebuilt from a clean clone in a fresh conda environment (packages from requirements.txt, data prepared by the scripts above, AirNow files copied by hand); `results/results_v1_base.csv` was reproduced exactly (maximum absolute difference 0).
 
 ## Results (table + one key figure)
 Baseline (24 h ahead, test 2023-01-01 to 2024-06-30, seed 42, MAE in ug/m3): see `results/results_v1_base.csv` and `results/results_v1.csv`.
