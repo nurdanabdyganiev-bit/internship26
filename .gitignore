@@ -1,3 +1,4 @@
 data/
 .venv/
 *.nc
+__pycache__/

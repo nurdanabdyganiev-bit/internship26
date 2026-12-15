@@ -10,18 +10,20 @@ def load_config(path="config.yaml"):
         return yaml.safe_load(f)
 
 
-def load_data(cfg):
-    df = pd.read_csv("data/processed/merged_hourly.csv", parse_dates=["time_local", "time_utc"])
+def load_data(cfg, cell=None):
+    cell = cell or cfg.get("cell", "43.00_74.50")
+    df = pd.read_csv(f"data/processed/merged_hourly_c{cell}.csv", parse_dates=["time_local", "time_utc"])
     inv = pd.read_csv("data/processed/inversion_hourly.csv", parse_dates=["time_utc"], index_col="time_utc")
     cols = cfg["inversion_columns"]
-    inv_diag = inv[cols]                                          # interpolated (diagnostic mode)
-    inv_strict = inv[cols].where(inv["observed"] == 1).ffill(limit=5).add_suffix("_s")  # last known value
+    inv_diag = inv[cols]                                                                # interpolated (diagnostic mode)
+    inv_strict = inv[cols].where(inv["observed"] == 1).ffill(limit=5).add_suffix("_s")  # last known value (strict mode)
     df = df.merge(inv_diag, left_on="time_utc", right_index=True, how="left")
     df = df.merge(inv_strict, left_on="time_utc", right_index=True, how="left")
     return df.set_index("time_local").asfreq("h")
 
 
-def build_xy(df, cfg, mode=None):
+def build_xy(df, cfg, mode=None, shift=0):
+    """shift: weather is taken at target time + shift hours (diagnostic mode only)."""
     H = cfg["horizon_h"]
     mode = mode or cfg["weather_mode"]
     y = df["pm25"].shift(-H)
@@ -38,7 +40,7 @@ def build_xy(df, cfg, mode=None):
     W = pd.DataFrame(index=df.index)
     for c in all_cols:
         src = c + "_s" if (mode == "strict" and c in cfg["inversion_columns"]) else c
-        W[c] = df[src].shift(-H) if mode == "diagnostic" else df[src]
+        W[c] = df[src].shift(-(H + shift)) if mode == "diagnostic" else df[src]
     return X, W, y
 
 
