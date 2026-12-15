@@ -38,6 +38,15 @@
 - Derived: wind speed, relative humidity (from 2 m temperature and dewpoint), ventilation proxy (BLH x wind speed).
 - Pressure-level temperature (for an inversion proxy): requested, in queue.
 
+## Pressure-level temperature (inversion proxy)
+- Dataset: ERA5 hourly time-series data on pressure levels, main cell 43.00 N, 74.50 E, 2019-2024. The dataset delivers 6-hourly steps (00, 06, 12, 18 UTC), 8,768 steps; levels used: 925, 850, 700 hPa (925 hPa is above ground in only about 52% of hours).
+- Features: potential temperature difference 850 hPa minus surface, T850 - t2m, T925 - t2m (when valid).
+- Diagnostic mode: linear interpolation to hourly values (marked by `observed` = 0); strict mode: last known value.
+- Not valid for the check cell 42.75 N (850 hPa is below ground); the check keeps the inversion features of the main cell.
+
+## Robustness checks (see results/robustness.csv)
+- Second ERA5 cell (42.75 N, 74.50 E), weather taken from this cell.
+- Weather shifted by -1 h and +1 h to test the unverified PM2.5 time label.
 ## Known issues (ERA5)
 - 0.25 degree grid (about 28 km) cannot resolve valley-floor inversions; BLH and temperature are smoothed.
 - Cell choice changes weather features; main results are checked with the second cell.

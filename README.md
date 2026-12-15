@@ -18,38 +18,52 @@ Working hypotheses (see `docs/proposal.md`):
 - Raw and processed data are not stored in this repository (`data/` is ignored); they are on the track Drive.
 
 ## How to run
-Requirements: Python 3.10, a free Copernicus CDS account (licence accepted, API key in `~/.cdsapirc`).
+Requirements: Python 3.10, a free Copernicus CDS account (licence accepted, API key in `~/.cdsapirc`). Settings (horizon, split, ERA5 cell, groups, seeds, LightGBM parameters) are in `config.yaml`.
 
-1. Create the environment
-   ```
-   conda create -n a3-era5 python=3.10 -c conda-forge --override-channels -y
-   conda activate a3-era5
-   pip install -r requirements.txt
-   ```
-   (`environment.yml` lists the same packages.)
+1. Create the environment: `conda create -n a3-era5 python=3.10 -c conda-forge --override-channels -y`, `conda activate a3-era5`, `pip install -r requirements.txt`.
 2. Download the yearly AirNow files `Bishkek_PM2.5_<year>_YTD.csv` (2019-2024) from the AirNow embassy archive into `data/raw/`.
-3. Prepare PM2.5
-   ```
-   python src/load_pm25.py
-   python src/clean_pm25.py
-   ```
-4. Download ERA5 for the main cell (and the check cell)
-   ```
-   python src/get_era5_cell.py 43.0 74.5
-   python src/get_era5_cell.py 42.75 74.5
-   ```
-5. Merge and explore
-   ```
-   python src/merge_explore.py
-   ```
-6. Baseline models
-   ```
-   python src/baseline.py
-   ```
-   Results are written to `results/results_v0.csv` (columns: task, model, metric, value, seed).
+3. Prepare PM2.5: `python src/load_pm25.py`, `python src/clean_pm25.py`.
+4. Download ERA5 (main cell, check cell, pressure levels):
+   `python src/get_era5_cell.py 43.0 74.5`, `python src/get_era5_cell.py 42.75 74.5`, `python src/get_era5_pl.py`.
+5. Merge and build the inversion proxy: `python src/make_merged.py 43.00_74.50`, `python src/make_merged.py 42.75_74.50`, `python src/make_inversion.py`.
+6. Baseline: `python src/run_baseline_cfg.py` (writes `results/results_v1_base.csv`).
+7. Ablation and checks: `python src/run_ablation.py diagnostic`, `python src/run_walkforward.py diagnostic 5`, `python src/run_robustness.py 3`.
+8. Table of all runs: `python src/make_results_v1.py` (`results/results_v1.csv`, columns: task, model, metric, value, seed); figures: `python src/make_figures.py`.
+Reproducibility check: `python src/compare_results.py <old.csv> <new.csv>`.
 
-Other scripts: `src/check_pm25.py` (PM2.5 quality check), `src/check_grid.py` (ERA5 grid comparison), `src/test_era5.py`, `src/download_era5.py`, `src/download_era5_ts.py`, `src/extract_era5_ts.py` (early download tests).
-Planned: ablation, SHAP and figure scripts (Weeks 2-3).
+## Results (table + one key figure)
+Baseline (24 h ahead, test 2023-01-01 to 2024-06-30, seed 42, MAE in ug/m3): see `results/results_v1_base.csv` and `results/results_v1.csv`.
+
+Feature-group ablation, four-winter walk-forward (Dec-Feb 2020/21 to 2023/24), weather at the target hour, change in MAE in ug/m3 with 95% block-bootstrap interval (* = interval excludes zero):
+
+<### Weather Feature Group Ablation Results
+
+| Feature Group | Winter: Remove | Winter: Add | Episodes: Remove | Episodes: Add |
+|:---|---:|---:|---:|---:|
+| **Wind** | +1.79 [+0.88, +2.74] * | +3.55 [+1.90, +5.56] * | +5.25 [+2.59, +8.48] * | +11.33 [+6.17, +18.44] * |
+| **Temperature + Humidity** | +1.16 [-0.13, +2.32] | +3.48 [+1.37, +5.78] * | +5.39 [+3.43, +7.31] * | +14.44 [+9.17, +22.28] * |
+| **Inversion** | +0.60 [+0.36, +0.85] * | +2.04 [+1.15, +3.09] * | +0.64 [-0.39, +1.66] | +6.97 [+3.76, +10.56] * |
+| **Pressure** | -0.07 [-0.53, +0.36] | +0.41 [-0.96, +2.24] | +0.45 [-1.06, +1.98] | +7.57 [+1.03, +16.03] * |
+| **Boundary Layer Height** | +0.14 [-0.05, +0.34] | +0.60 [+0.30, +0.94] * | +0.43 [-0.20, +1.07] | +1.31 [-0.27, +2.77] |
+
+### Overall Weather Contribution
+
+| Evaluation Period | Weather vs. Base |
+|:---|---:|
+| **Winter (349 days)** | **+6.99 [+3.78, +10.60] *** |
+| **Episode P90 (57 days)** | **+25.43 [+16.36, +38.51] *** |
+
+*Note: `*` indicates statistical significance. Values are reported with confidence intervals.*>
+
+Key figure: `figures/fig_ablation_diagnostic.png`.
+Main findings: weather lowers the error most on episode days; wind and temperature/humidity carry most of the information, the inversion proxy adds a small but reliable contribution, and boundary layer height adds almost nothing beyond calendar features and the other groups (hypothesis H1 not supported). Results with weather known only at issue time (strict mode) are weaker. Results are preliminary: episodes are concentrated in two winters.
+
+## Limitations
+- Only 57 episode days (P90 rule) in four winters, concentrated in 2020/21 and 2022/23; intervals are block-bootstrap, no multiple-comparison correction.
+- ERA5 resolution (about 28 km) smooths valley inversions; results are checked on a second cell and with a +/-1 h time shift (`results/robustness.csv`).
+- Temperature and humidity partly reflect heating demand (emissions); SHAP and ablation describe the model, not causal effects.
+- Pressure-level data are 6-hourly; hourly values are interpolated in diagnostic mode.
+- The PM2.5 time label (start or end of hour) is not verified; see the shift check.
 
 ## Results (table + one key figure)
 Baseline v0: one seed, 24 hours ahead, test 2023-01-01 to 2024-06-30, MAE in ug/m3.
