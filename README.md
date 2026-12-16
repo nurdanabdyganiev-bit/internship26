@@ -31,6 +31,7 @@ Requirements: Python 3.10, a free Copernicus CDS account (licence accepted, API 
 8. Table of all runs: `python src/make_results_v1.py` (`results/results_v1.csv`, columns: task, model, metric, value, seed); figures: `python src/make_figures.py`.
 Reproducibility check: `python src/compare_results.py <old.csv> <new.csv>`.
 9. Reproduction check (2026-12-15): the baseline was rebuilt from a clean clone in a fresh conda environment (packages from requirements.txt, data prepared by the scripts above, AirNow files copied by hand); `results/results_v1_base.csv` was reproduced exactly (maximum absolute difference 0).
+10. Explainability: `python src/run_shap.py diagnostic 5`, `python src/run_shap_folds.py diagnostic 5`, `python src/make_figures_shap.py` (figure `figures/fig_shap_groups.png`).
 
 ## Results (table + one key figure)
 Baseline (24 h ahead, test 2023-01-01 to 2024-06-30, seed 42, MAE in ug/m3): see `results/results_v1_base.csv` and `results/results_v1.csv`.
@@ -59,6 +60,7 @@ Feature-group ablation, four-winter walk-forward (Dec-Feb 2020/21 to 2023/24), w
 Key figure: `figures/fig_ablation_diagnostic.png`.
 Main findings: weather lowers the error most on episode days; wind and temperature/humidity carry most of the information, the inversion proxy adds a small but reliable contribution, and boundary layer height adds almost nothing beyond calendar features and the other groups (hypothesis H1 not supported). Results with weather known only at issue time (strict mode) are weaker. Results are preliminary: episodes are concentrated in two winters.
 
+
 ## Limitations
 - Only 57 episode days (P90 rule) in four winters, concentrated in 2020/21 and 2022/23; intervals are block-bootstrap, no multiple-comparison correction.
 - ERA5 resolution (about 28 km) smooths valley inversions; results are checked on a second cell and with a +/-1 h time shift (`results/robustness.csv`).
@@ -78,6 +80,8 @@ Baseline v0: one seed, 24 hours ahead, test 2023-01-01 to 2024-06-30, MAE in ug/
 Adding weather features lowers MAE on episode days by about 12%. This is a first indication only: one seed, about 9 episode days in the test period, no significance test yet.
 
 Key figure: to be added in Week 3 (feature-group ablation and SHAP summary).
+
+SHAP by feature group (5 seeds, four winters, weather at the target hour; share of mean |SHAP|): on episode days PM2.5 history 50.5%, temperature + humidity 22.1%, wind 9.6%, calendar 9.0%, inversion 4.1%, pressure 3.4%, boundary layer height 1.4%. The weather-group order agrees with the ablation, boundary layer height is the weakest group in every winter, and the ranking is stable across seeds (Spearman 0.98-1.00) and, for the weather groups, across winters (temperature/humidity and wind alternate in the first place; inversion > pressure > boundary layer height in all four winters). SHAP describes the model, not atmospheric causes.
 
 ## Limitations
 - Only about 9 episode days in the test period; episode-specific SHAP may need several winters (walk-forward analysis).
