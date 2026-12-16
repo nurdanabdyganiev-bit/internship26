@@ -46,3 +46,9 @@ Decided by the intern; the mentor allowed free choice ("do as you see fit, make 
 - Uncertainty: 7-day block bootstrap over days (2,000 resamples), seed-averaged forecasts (3 seeds in this run; 5 seeds for final tables).
 - No multiple-comparison correction; only effects that repeat across modes and episode definitions are treated as robust.
 - The temperature and humidity group also reflects heating demand (emissions), so it cannot be read as a purely meteorological effect.
+
+## D11. Explainability setup (added 2026-12-16)
+- SHAP (TreeExplainer) for the full LightGBM model in each of the four walk-forward winters (trained on data before 1 December), 5 seeds, weather at the target hour.
+- Feature-group contribution = sum of the SHAP values of the group's features; importance = mean absolute value, reported for episode days (P90 rule, 1,309 hours) and other winter days (6,796 hours).
+- Seed stability: Spearman correlation of group (feature) ranks between seeds and top-k overlap. Stability across winters is computed separately (run_shap_folds.py).
+- Reading caveats: SHAP is in ug/m3 and scales with the PM2.5 level, so episode/normal ratios are compared with the overall ratio (about 2.7); correlated features (temperature and dewpoint; wind components) share credit, so conclusions are drawn at group level; SHAP describes the model, not atmospheric causes.
