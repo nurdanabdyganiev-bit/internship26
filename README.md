@@ -32,6 +32,7 @@ Requirements: Python 3.10, a free Copernicus CDS account (licence accepted, API 
 Reproducibility check: `python src/compare_results.py <old.csv> <new.csv>`.
 9. Reproduction check (2026-12-15): the baseline was rebuilt from a clean clone in a fresh conda environment (packages from requirements.txt, data prepared by the scripts above, AirNow files copied by hand); `results/results_v1_base.csv` was reproduced exactly (maximum absolute difference 0).
 10. Explainability: `python src/run_shap.py diagnostic 5`, `python src/run_shap_folds.py diagnostic 5`, `python src/make_figures_shap.py` (figure `figures/fig_shap_groups.png`).
+11. Significance tests: `python src/run_dm.py diagnostic`, `python src/run_dm.py strict` (needs the walk-forward predictions from step 7).
 
 ## Results (table + one key figure)
 Baseline (24 h ahead, test 2023-01-01 to 2024-06-30, seed 42, MAE in ug/m3): see `results/results_v1_base.csv` and `results/results_v1.csv`.
@@ -59,6 +60,10 @@ Feature-group ablation, four-winter walk-forward (Dec-Feb 2020/21 to 2023/24), w
 
 Key figure: `figures/fig_ablation_diagnostic.png`.
 Main findings: weather lowers the error most on episode days; wind and temperature/humidity carry most of the information, the inversion proxy adds a small but reliable contribution, and boundary layer height adds almost nothing beyond calendar features and the other groups (hypothesis H1 not supported). Results with weather known only at issue time (strict mode) are weaker. Results are preliminary: episodes are concentrated in two winters.
+
+Significance (Diebold-Mariano test on daily errors, Holm-corrected within each set; `results/dm_diagnostic.csv`): weather significantly lowers the error in all day sets (gain 7.2 ug/m3 over winter days, 26.3 on episode days). Removing wind significantly hurts everywhere; removing temperature + humidity hurts on episode days; removing the inversion group hurts over winter days; removing boundary layer height never does. With only 57 episode days from two winters, non-significant results mean "not shown", not "no effect".
+
+
 
 
 ## Limitations
