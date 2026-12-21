@@ -1,0 +1,34 @@
+set,comparison,days,mean_gain,DM,p,p_holm,significant_holm_5%
+winter,full vs base (weather helps),349,7.1916,4.3394,0.0,0.0002,yes
+winter,leave_out blh,349,0.1303,1.1306,0.259,0.777,no
+winter,add_in blh,349,0.5679,3.3718,0.0008,0.0042,yes
+winter,leave_out wind,349,1.9438,3.822,0.0002,0.0013,yes
+winter,add_in wind,349,3.7516,4.3596,0.0,0.0002,yes
+winter,leave_out temp_humidity,349,1.2261,2.0718,0.039,0.1561,no
+winter,add_in temp_humidity,349,3.5905,3.4529,0.0006,0.0037,yes
+winter,leave_out pressure,349,-0.0585,-0.2379,0.8121,0.8598,no
+winter,add_in pressure,349,0.6599,0.7903,0.4299,0.8598,no
+winter,leave_out inversion,349,0.5479,3.7215,0.0002,0.0016,yes
+winter,add_in inversion,349,2.0034,4.1894,0.0,0.0003,yes
+episode_p90,full vs base (weather helps),57,26.2992,4.7627,0.0,0.0001,yes
+episode_p90,leave_out blh,57,0.5583,1.4102,0.164,0.4835,no
+episode_p90,add_in blh,57,1.2872,1.9892,0.0516,0.2063,no
+episode_p90,leave_out wind,57,5.611,3.8001,0.0004,0.0025,yes
+episode_p90,add_in wind,57,11.5327,3.6685,0.0005,0.0033,yes
+episode_p90,leave_out temp_humidity,57,5.724,5.4084,0.0,0.0,yes
+episode_p90,add_in temp_humidity,57,15.2401,4.804,0.0,0.0001,yes
+episode_p90,leave_out pressure,57,0.8449,0.8762,0.3847,0.4835,no
+episode_p90,add_in pressure,57,8.3426,2.0984,0.0404,0.202,no
+episode_p90,leave_out inversion,57,0.6885,1.4199,0.1612,0.4835,no
+episode_p90,add_in inversion,57,6.8917,3.8821,0.0003,0.0022,yes
+high100,full vs base (weather helps),67,24.2329,4.6289,0.0,0.0002,yes
+high100,leave_out blh,67,0.5693,1.5615,0.1232,0.2464,no
+high100,add_in blh,67,1.3267,2.3202,0.0234,0.1172,no
+high100,leave_out wind,67,5.5673,5.0418,0.0,0.0,yes
+high100,add_in wind,67,10.5192,3.7154,0.0004,0.0025,yes
+high100,leave_out temp_humidity,67,5.1923,4.3175,0.0001,0.0004,yes
+high100,add_in temp_humidity,67,13.4747,4.3583,0.0,0.0004,yes
+high100,leave_out pressure,67,0.5034,0.5763,0.5663,0.5663,no
+high100,add_in pressure,67,6.806,1.826,0.0724,0.2171,no
+high100,leave_out inversion,67,1.0783,2.187,0.0323,0.1292,no
+high100,add_in inversion,67,6.9104,4.6293,0.0,0.0002,yes
