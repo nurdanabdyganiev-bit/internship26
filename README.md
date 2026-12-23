@@ -88,6 +88,9 @@ Key figure: to be added in Week 3 (feature-group ablation and SHAP summary).
 
 SHAP by feature group (5 seeds, four winters, weather at the target hour; share of mean |SHAP|): on episode days PM2.5 history 50.5%, temperature + humidity 22.1%, wind 9.6%, calendar 9.0%, inversion 4.1%, pressure 3.4%, boundary layer height 1.4%. The weather-group order agrees with the ablation, boundary layer height is the weakest group in every winter, and the ranking is stable across seeds (Spearman 0.98-1.00) and, for the weather groups, across winters (temperature/humidity and wind alternate in the first place; inversion > pressure > boundary layer height in all four winters). SHAP describes the model, not atmospheric causes.
 
+
+Final figures: `figures/fig_ablation_diagnostic_final.png` and `figures/fig_ablation_strict_final.png` (feature-group ablation, stars mark effects significant after Holm correction), `figures/fig_shap_groups.png` (SHAP by feature group).
+
 ## Limitations
 - Only about 9 episode days in the test period; episode-specific SHAP may need several winters (walk-forward analysis).
 - ERA5 resolution (about 28 km) smooths valley inversions; results depend on the chosen grid cell.
